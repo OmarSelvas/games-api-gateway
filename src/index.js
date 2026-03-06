@@ -10,14 +10,11 @@ const GAMES_SERVICE_URL = process.env.GAMES_SERVICE_URL || 'http://localhost:300
 const allowedOrigins = (process.env.ALLOWED_ORIGINS || 'http://localhost:3000').split(',');
 
 app.use(cors({
-  origin: (origin, callback) => {
-    if (!origin || allowedOrigins.includes(origin)) callback(null, true);
-    else callback(new Error(`CORS bloqueado: ${origin}`));
-  },
+  origin: true,
   methods: ['GET', 'OPTIONS'],
   allowedHeaders: ['Content-Type', 'Authorization'],
 }));
-
+app.options('*', cors());
 app.use(express.json());
 
 app.use((req, _res, next) => {
